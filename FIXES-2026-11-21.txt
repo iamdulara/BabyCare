@@ -1,0 +1,12 @@
+Baby Care project fixes applied (2026-11-21)
+
+1. Admin Dashboard Registered Users card now opens /admin/users.
+2. Added AdminUsersServlet and admin/user-list.jsp for a password-free listing of Parent accounts.
+3. Dashboard registered user count now counts Parent accounts, matching the dashboard label.
+4. Admin Child Records list Back to Dashboard link now uses /admin/home.
+5. Parent Child Records list Back to Dashboard link now uses /user/home.
+6. Admin Reports page links now use admin-protected module routes rather than parent-only /user/* routes.
+7. AdminFilter and AuthFilter logged-out redirect now points to /root/login.jsp (the actual login JSP location).
+
+Java source compilation check passed using the system servlet API and project libraries.
+NetBeans Ant build could not be run in this environment because the NetBeans CopyLibs Ant task is not configured. Run Clean and Build in NetBeans before deploying.

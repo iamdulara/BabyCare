@@ -1,0 +1,18 @@
+BABY CARE - UPDATED PROJECT NOTES
+=================================
+
+Project stack retained from the MCA synopsis: Java, JSP, Servlets, JDBC, MySQL, NetBeans and Apache Tomcat 9 (javax.servlet / Servlet 4.0).
+
+UI requirement: keep the original Baby Care Nursery Dusk theme (dark violet backgrounds, coral accents, mint highlights, rounded cards and forms). The existing stylesheet is retained and refined; newly supplied JSP screens use the same shared header, navigation, cards, forms and data-table styles.
+
+Database setup
+1. Open MySQL Workbench/phpMyAdmin.
+2. Import babycare.sql (provided separately in this conversation) or run its contents.
+3. Update src/java/db/app.properties with your local MySQL username/password.
+4. Open the project in NetBeans and configure Apache Tomcat 9.
+5. Clean and Build, then Run.
+
+Important
+- Do not publish real email credentials or database passwords. Change any exposed mail app-password.
+- Build was not validated in this environment because the NetBeans CopyLibs Ant task is unavailable here. Open and build inside your configured NetBeans installation.
+- Test all flows against your local MySQL instance after importing the SQL file.

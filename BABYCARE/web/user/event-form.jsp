@@ -1,0 +1,9 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<jsp:include page="/includes/header.jsp"><jsp:param name="title" value="Add / Update Event"/></jsp:include>
+<div class="sidenav"><jsp:include page="/includes/user-nav.jsp"/></div>
+<section class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h2>Add / Update Event</h2><p class="hint">Baby Care Management System</p></div></div>
+<form method="post" action="${pageContext.request.contextPath}/user/event"><input type="hidden" name="csrfToken" value="<c:out value='${csrfToken}'/>"><input type="hidden" name="action" value="${empty event.eventId ? 'insert' : 'update'}"><input type="hidden" name="eventId" value="${event.eventId}"><label>Child</label><select name="childId" required><c:forEach items="${children}" var="c"><option value="${c.childId}">${c.firstName}</option></c:forEach></select><div class="grid-2"><div><label>Event Name</label><input name="eventName" required value="${event.eventName}"></div><div><label>Event Type</label><input name="eventType" required value="${event.eventType}"></div><div><label>Event Place</label><input name="eventPlace" required value="${event.eventPlace}"></div><div><label>Number of Guests</label><input type="number" min="0" name="noOfGuest" required value="${event.noOfGuest}"></div><div><label>Organizer</label><input name="eventOrganizer" required value="${event.eventOrganizer}"></div></div><button class="btn">Save Event</button></form>
+</section>
+<jsp:include page="/includes/footer.jsp"/>

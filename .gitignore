@@ -1,0 +1,15 @@
+# Build output
+/build/
+/dist/
+
+# IDE temporary files
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Environment secrets
+.env
+.env.*
+!.env.example

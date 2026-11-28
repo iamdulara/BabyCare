@@ -1,0 +1,9 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<jsp:include page="/includes/header.jsp"><jsp:param name="title" value="Add / Update Illness"/></jsp:include>
+<div class="sidenav"><jsp:include page="/includes/user-nav.jsp"/></div>
+<section class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h2>Add / Update Illness</h2><p class="hint">Baby Care Management System</p></div></div>
+<form method="post" action="${pageContext.request.contextPath}/user/illness"><input type="hidden" name="csrfToken" value="<c:out value='${csrfToken}'/>"><input type="hidden" name="action" value="${empty illness.appointmentId ? 'insert' : 'update'}"><input type="hidden" name="appointmentId" value="${illness.appointmentId}"><label>Child</label><select name="childId" required><c:forEach items="${children}" var="c"><option value="${c.childId}">${c.firstName}</option></c:forEach></select><div class="grid-2"><div><label>Illness Name</label><input name="illnessName" required value="${illness.illnessName}"></div><div><label>Doctor Name</label><input name="doctorName" required value="${illness.doctorName}"></div><div><label>Hospital Name</label><input name="hospitalName" required value="${illness.hospitalName}"></div><div><label>Illness Date</label><input type="date" name="illnessDate" required value="${illness.illnessDate}"></div><div><label>Treatment Date</label><input type="date" name="treatmentDate" required value="${illness.treatmentDate}"></div><div><label>Treatment Place</label><input name="treatmentPlace" required value="${illness.treatmentPlace}"></div></div><button class="btn">Save Record</button></form>
+</section>
+<jsp:include page="/includes/footer.jsp"/>
