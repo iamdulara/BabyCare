@@ -1,6 +1,15 @@
 # Build output
 /build/
 /dist/
+# Sensitive configuration
+app.properties
+**/app.properties
+nbproject/private/
+**/nbproject/private/
+
+# Build files
+build/
+dist/
 
 # IDE temporary files
 .vscode/
